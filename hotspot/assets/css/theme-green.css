@@ -1,0 +1,40 @@
+
+html{background:#040b07!important}
+body#loginBody{background-color:#040b07!important;
+  }
+#loginBody>center img{border-color:#1f6b35!important}
+#loginBody>.container{background:#0b1910!important;background:rgba(11,25,16,.95)!important;border-color:#1f4a2c!important}
+#loginBody>.container:before{background:#39ff6a!important;background:#39ff6a!important}
+#bannertext{background:#16b85a!important;background:#39ff6a!important;color:#03140a!important}
+#status .text-success{color:#39ff6a!important}
+#default_container small{color:#8fb89c!important}
+#default_container small span{color:#7dffa6!important}
+#timesign{color:#c8f5d4}
+#rtime,.ptime{background:#06110a!important;border-color:#1f4a2c!important}
+#vendoselect,.insert_coin_button{background:#2ee66a!important;background:#4dff7c!important;color:#03140a!important}
+#promoRateBtn{background:#159a8c!important;background:#1fd1a0!important}
+#pauseTimeBtn.btn-success{background:#1fa34f!important}
+#voucherCode .form-control{background:#06110a!important;border-color:#1f4a2c!important}
+#voucherCode .form-control::-webkit-input-placeholder{color:#5f8c6d}
+#voucherCode .form-control::placeholder{color:#5f8c6d}
+#voucherCode .form-control:focus{border-color:#39ff6a!important}
+#vouLoginBtn{background:#2ee66a!important;background:#4dff7c!important;color:#03140a!important}
+hr.prettyline{background:#1f4a2c!important}
+#loginBody .footer{color:#8fb89c!important}
+#loginBody .footer a{color:#4dff7c!important}
+#loginBody .modal-content{background:#0b1910!important;border-color:#1f4a2c!important}
+#loginBody .modal-header{background:#07120b!important;border-bottom-color:#1f4a2c!important}
+#insertCoinModalTitle{color:#4dff7c!important}
+#loginBody .progress{background:#06110a!important;border-color:#1f4a2c!important}
+#progressDiv{background:#2ee66a!important;background:#4dff7c!important}
+#progress-msg,#totalTime,#totalCoin{color:#4dff7c}
+#noticeText{color:#b8ff3d}
+#loginBody .list-group-item{background:#06110a!important;border-color:#1f4a2c!important}
+#vendoSelected{background:#06110a!important;border-color:#1f4a2c!important}
+#promoRatesModal .table{border-color:#1f4a2c!important}
+#promoRatesModal .table td,#promoRatesModal .table th{border-color:#1f4a2c!important}
+#promoRatesModal .thead-dark th{background:#07120b!important;color:#8fb89c!important}
+#promoRatesModal .table-striped tbody tr:nth-of-type(odd){background:rgba(57,255,106,.05)}
+#rtime,.ptime{border-color:#2a6a3f!important;background:#06110a!important;background:#0a1a0f!important;
+  }
+#rtime:after{background:#4dff7c}

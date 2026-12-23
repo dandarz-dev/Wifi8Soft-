@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<script>window._CB=Date.now();function _css(u){document.write('<link rel="stylesheet" href="'+u+'?t='+window._CB+'">')}function _js(u){document.write('<script src="'+u+'?t='+window._CB+'"><\/script>')}</script>
+	<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+	<meta http-equiv="Pragma" content="no-cache">
+	<meta http-equiv="Expires" content="0">
+	<script>_css('assets/css/bootstrap-lite.css');_css('assets/css/toastr.css');_css('assets/css/core.css');_css('assets/css/bomfi.css');_css('assets/css/cf-lite.css');_css('assets/css/theme-blue.css');</script>
+	<!-- COLOR THEME: emerald green -->
+	<meta name="theme-color" content="#04100b">
+	<meta name="format-detection" content="telephone=no">
+    <title>bom.fi WiFi</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<script>_js('assets/js/config.js')</script>
+</head>
+
+<body id="loginBody">
+	<center>
+        <script>document.write('<picture><source srcset="assets/img/bomfi-banner.webp?t='+window._CB+'" type="image/webp"><img src="assets/img/bomfi-banner.jpg?t='+window._CB+'" class="img-fluid" alt="bom.fi" width="720" height="402" /><\/picture>')</script>
+	</center>
+			
+    <div class="container  text-center">
+	
+			<div style="margin:10px"></div>
+			<div class="d-flex justify-content-center">
+				<div id="bannertext" class="alert alert-success">Enjoy unlimited data connection</div>
+			</div>
+			
+			<div class="row">
+			<div class="col-md-12 h2">
+				<div id="status"><span class="text"><span class="text-success"><i class="fa fa-wifi"></i>  Connected</span></span></div>
+		</div>
+			</div>
+			<div id="default_container">
+			<div class="row" style="margin-bottom:10px;">
+				<div class="col-md-12"> <small style="color:#007bff;text-transform: uppercase;">IP: <span id="device-ip" class="uIp">$(ip)</span> | Mac: <span id="device-mac">$(mac)</span> </small>
+				</div>
+				<div id="ExP" class="col-md-12" style="display: none"> <small style="color:#007bff;text-transform: uppercase;">Expiration: <span id="exp">Loading...</span></small>
+				</div>
+				<div class="col-md-12"> <small style="color:#748c8a;text-transform: uppercase;"><div id="timesign">Refresh Remaining Time:</div></small>
+				</div>
+				<div class="col-md-12">
+					<h2 id="rtime" class="ptime"><span id="remainTime">--</span></h2>
+				</div>
+			</div>
+			
+			<div class="temp-hidden">
+				<div class="row" style="margin-bottom:10px;">
+					<div class="col-md-12">
+                    	<button type="button" id="vendoselect" class="insert_coin_button btn btn-success button-rnd">Please Insert Coins</button>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-md-12">
+                    	<button type="button" id="pauseTimeBtn" class="btn btn-danger button-rnd" style="margin-bottom:10px;">Pause Time</button>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-md-12">
+                    	<button type="button" id="promoRateBtn" class="btn btn-primary button-rnd" >Wifi Rates</button>
+					</div>
+				</div>
+				<div class="btn-block" id="voucherCode">
+					<div class="input-group mb-3" style="margin-top:10px;">
+						<input type="text" disabled class="form-control" id="username" placeholder="Please wait...">
+						<div class="input-group-append">
+							<button id="vouLoginBtn" class="btn btn-primary">Submit</button>
+						</div>
+					</div>
+				</div>
+				
+				
+				<footer class="footer" style="margin:auto;border:0!important;max-width: 500px;position: relative;">
+					Powered By: <a id="cstfooter" href="https://bisdakonlineshope.cnhedu.com/">wifi<span style="color:#facc15">8</span>soft</a>
+				</footer>
+								
+			</div>
+			<input type="hidden" id="interfaceName" value="$(interface-name)">
+			<input type="hidden" id="sessiontime" value="$(session-time-left-secs)">
+			<input type="hidden" id="nouptime" value="$(username)">
+			<input type="hidden" id="userpass">
+			<input type="hidden" id="user">
+			
+					<div class="modal fade" id="insertCoinModal" style="z-index: 1500" data-backdrop="static" data-keyboard="false" tabindex="-1" role="dialog" aria-labelledby="insertCoinModalTitle" aria-hidden="true">
+					  <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+						<div class="modal-content">
+						  <div class="modal-body">
+							<h3 class="text-center" id="insertCoinModalTitle" style="color:#009ee6">Please Insert Coins</h3>
+							<div>Waiting for <span id="progress-msg">00</span> seconds</div>
+							    <div class="progress" style="margin-bottom: 20px">
+									<div id="progressDiv" class="progress-bar progress-bar-animated" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" style="width: 100%; height: 30px"></div>
+								</div>
+
+								<div id="noticeDiv" style="display: none">
+									<center>
+										<h4 id="noticeText">Reading coin, please wait</h4>
+									</center>
+								</div>
+								<hr class="prettyline">
+									<ul class="list-group text-left">
+										<li id="totalTimeDiv" class="list-group-item"><i class="fa-solid fa-clock"></i>Time:<span id="totalTime"> -- </li>
+										<li class="list-group-item"><i class="fa-solid fa-money-bill"></i>Total Amount:<span id="totalCoin" > 0.00 </li>
+									</ul>                     
+								<hr class="prettyline">
+								
+							<button type="button" id="done-paying" class="btn btn-danger btn-sm btn-spinner" data-dismiss="modal">Cancel</button>
+						
+						  </div>
+						</div>
+					  </div>
+					</div>
+					
+					<div class="modal fade" id="SelectVendo" data-backdrop="static" data-keyboard="false" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">
+					  <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+						<div class="modal-content SelectVendo">
+							<div class="SelectVendo">
+								<center>
+								  <div class="modal-header">
+									<h5 class="modal-title" id="exampleModalLabel">Select Your Location</h5>
+									<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+									  <span aria-hidden="true" style="color: #000">&times;</span>
+									</button>
+								  </div>
+									<div id="vendoSelectDiv" class="padding">
+										<select class="form-control" name="vendoSelected" id="vendoSelected" ></select>
+									</div>
+								</center>
+							</div>
+						</div>
+					  </div>
+					</div>
+					
+					<div class="modal fade" id="promoRatesModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false">
+					  <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+						<div class="modal-content">
+						  <div class="modal-header">
+							<h5 class="modal-title">WiFi Rates</h5>
+							<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+							  <span aria-hidden="true" style="color: #000">&times;</span>
+							</button>
+						  </div>
+						  <div class="modal-body">
+							<center>	
+							<table class="table table-striped table-bordered table-sm text-center">
+											<tr class="thead-dark">
+												<th>Amount</th>
+												<th>Time</th>
+												<th>Validity</th>
+											</tr>
+											<tbody id="ratesBody"></tbody>
+							</table>
+							<div id="totalTime"></div>							
+							</center>
+						  </div>
+						</div>
+					  </div>
+					</div>
+					
+			<script src="assets/js/jquery.min.js?v=w8r1"></script>
+			<script src="assets/js/bootstrap-modal-lite.js?v=w8r1"></script>
+			<script>(function(A){if(!A)return;var Q=[];function N(s){var a=new A();a.preload="none";if(s)a.src=s;Q.push(a);return a}N.prototype=A.prototype;window.Audio=N;window.addEventListener("load",function(){setTimeout(function(){for(var i=0;i<Q.length;i++){try{if(Q[i].readyState<2){Q[i].preload="auto";Q[i].load()}}catch(e){}}},1500)})})(window.Audio);</script>
+			<script src="assets/js/core.js?v=w8r1"></script>
+			<script src="assets/js/toastr.min.js?v=w8r1"></script>
+			<script>/* cfTapFix: instant feedback, no double taps */(function($){if(!$)return;
+var P='#vendoselect,#pauseTimeBtn,#promoRateBtn,#vouLoginBtn,#done-paying',W='#vendoselect,#pauseTimeBtn,#promoRateBtn,#vouLoginBtn';
+function clr(){$(W).each(function(){clearTimeout($(this).data('bt'));$(this).removeClass('is-busy')})}
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e.target.closest(W):null;if(t&&t.className.indexOf('is-busy')>-1){e.stopPropagation();e.preventDefault()}},true);
+$(document).on('touchstart mousedown',P,function(){$(this).addClass('is-press')}).on('touchend touchcancel mouseup mouseleave',P,function(){$(this).removeClass('is-press')});
+$(document).on('click',W,function(){var b=$(this);if(this.id=='vouLoginBtn'&&$.trim($('#username').val())=='')return;setTimeout(function(){b.addClass('is-busy');b.data('bt',setTimeout(function(){b.removeClass('is-busy')},4000))},0)});
+$(document).ajaxComplete(function(){setTimeout(clr,100)});$(document).on('shown.bs.modal',clr);
+})(window.jQuery);</script>
+			<div id="loaderDiv"></div>
+	<script>/* wifi8soft: pause button green by default, red when client time is paused */(function(){
+	function isPaused(){
+		var rt=document.getElementById('remainTime');
+		if(rt&&/(^|\s)paused(\s|$)/.test(rt.className||''))return true;
+		var rc=document.getElementById('rtime');
+		if(rc&&rc.querySelector&&rc.querySelector('.paused'))return true;
+		var b=document.getElementById('pauseTimeBtn');
+		if(b){var t=(b.textContent||'').toUpperCase();if(t.indexOf('RESUME')>=0||t.indexOf('CONTINUE')>=0)return true;}
+		return false;
+	}
+	function sync(){var b=document.getElementById('pauseTimeBtn');if(!b)return;if(isPaused())b.classList.add('is-paused');else b.classList.remove('is-paused');}
+	function start(){
+		sync();
+		try{
+			var rt=document.getElementById('remainTime'),rc=document.getElementById('rtime'),b=document.getElementById('pauseTimeBtn');
+			var mo=new MutationObserver(sync);
+			if(rt)mo.observe(rt,{attributes:true,attributeFilter:['class']});
+			if(rc)mo.observe(rc,{attributes:true,subtree:true,childList:true,characterData:true,attributeFilter:['class']});
+			if(b)mo.observe(b,{childList:true,characterData:true,subtree:true});
+		}catch(e){}
+		setInterval(sync,1000);
+	}
+	if(document.readyState!=='loading')start();else document.addEventListener('DOMContentLoaded',start);
+	})();</script>
+</body>
+
+</html>

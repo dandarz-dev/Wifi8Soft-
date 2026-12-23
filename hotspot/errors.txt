@@ -1,0 +1,18 @@
+# bom.fi - hotspot error messages (shown to customers)
+# Variables: $(error-orig) original message, $(ip) client IP, $(username) voucher
+internal-error = System error, please try again ($(error-orig))
+config-error = Hotspot settings error, please tell the owner ($(error-orig))
+not-logged-in = Please insert coins or enter a voucher (ip $(ip))
+ippool-empty = Too many users right now, please wait a few minutes
+shutting-down = System is restarting, please wait
+user-session-limit = Voucher $(username) is already used on another device
+license-session-limit = Too many users right now, please try again later ($(error-orig))
+wrong-mac-username = Voucher $(username) is not valid on this device
+chap-missing = Please refresh the page and try again
+invalid-username = Invalid voucher code
+invalid-mac = Voucher $(username) belongs to another device
+uptime-limit = Voucher $(username) has no time left
+traffic-limit = Voucher $(username) has no data left
+radius-timeout = Server is not responding, please try again
+auth-in-progress = Connecting, please wait
+radius-reply = $(error-orig)
