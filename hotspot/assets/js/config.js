@@ -6,27 +6,27 @@ var VendoOption = 0;
 //list here all node mcu address for multi vendo setup
 var multiVendoAddresses = [
 	{
-		vendoName: "Main Vendo", //change accordingly to your vendo name
+		vendoName: "Vendo 1", //change accordingly to your vendo name
 		vendoIp: "10.0.0.254", //change accordingly to your vendo ip
 		interfaceName: "bridge1-HS", // hotspot interface name preser
 	},
 	{
-		vendoName: "Vlan 101", //change accordingly to your vendo name
+		vendoName: "Vendo 2", //change accordingly to your vendo name
 		vendoIp: "10.0.101.2", //change accordingly to your vendo ip
 		interfaceName: "Vlan101", // hotspot interface name preser
 	},
 	{
-		vendoName: "Vlan 102", //change accordingly to your vendo name
+		vendoName: "Vendo 3", //change accordingly to your vendo name
 		vendoIp: "10.0.102.2", //change accordingly to your vendo ip
 		interfaceName: "Vlan102", // hotspot interface name preser
 	},
 	{
-		vendoName: "Vlan 103", //change accordingly to your vendo name
+		vendoName: "Vendo 4", //change accordingly to your vendo name
 		vendoIp: "10.0.103.1", //change accordingly to your vendo ip
 		interfaceName: "Vlan103", // hotspot interface name preser
 	},
 	{
-		vendoName: "Vlan 104", //change accordingly to your vendo name
+		vendoName: "Vendo 5", //change accordingly to your vendo name
 		vendoIp: "10.0.104.1", //change accordingly to your vendo ip
 		interfaceName: "Vlan104", // hotspot interface name preser
 	}
