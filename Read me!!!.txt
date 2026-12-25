@@ -4,3 +4,5 @@
 4.Lastly copy paste the hotspot portal folder into mikrotik files!!
 5. w8 up to 3mins. then test insercoin if not,
   just restart your mikrotik and nodemcu. 
+
+  NOTE!! Use Manual binfiles if you would like a personalize ssid and binding.
